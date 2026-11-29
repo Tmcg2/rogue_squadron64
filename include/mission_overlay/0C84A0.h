@@ -12,8 +12,8 @@ f32  getDatItemHealthPercentage(u8*);
 void setLevelObjectTrackingScalar(f32);
 void playObjectiveVoiceLine1(u32);
 void playObjectiveVoiceLine2(u32, f32);
-void delegateToLevelStageTick(u8*, s32);
-void triggerNamedAssetCue(u8*, s32);
-void triggerSoundCueByType(s32);
+void delegateToLevelStageTick(char*, s32);
+void triggerNamedAssetCue(char*, s32);
+void triggerSoundCueByType(u32);
 
 #endif

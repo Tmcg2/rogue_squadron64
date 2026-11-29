@@ -66,18 +66,15 @@ void resetCraftSelectionCounter(void) {
 
 INCLUDE_ASM("asm/nonmatchings/mission_overlay/0C4DB0", registerObjectAndResolveDatItem);
 
-#if 0
-// Matches as written, but the return type for `getCraftRecordByIdx` is known to be wrong
-// So until that gets sorted, leave this as unmatched
 void getAvailableShipsForLevel(void) {
-    f32 *temp_v0;
+    f32 (*temp_v0)[3];
     s32 var_s0;
     struct Radar *temp_s1;
 
     temp_s1 = gRadar;
     temp_v0 = getCraftRecordByIdx(0);
-    temp_s1->unk85C = temp_v0[0] * 0.5f;
-    temp_s1->unk85E = temp_v0[2] * 0.5f;
+    temp_s1->unk85C = temp_v0[0][0] * 0.5f;
+    temp_s1->unk85E = temp_v0[0][2] * 0.5f;
     for (var_s0 = -0x10; var_s0 < 0x10; var_s0++) {
         plotRadarBlipColumn(temp_s1, temp_s1->unk85C + var_s0);
     }
@@ -86,9 +83,6 @@ void getAvailableShipsForLevel(void) {
     temp_s1->unkDC8 = -1U;
     temp_s1->unkDCC = 0.0f;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/mission_overlay/0C4DB0", getAvailableShipsForLevel);
-#endif
 
 void accumulateClampedFloatField(struct Radar *arg0, f32 arg1) {
     if (arg0->unkDCC < 1.0f) {

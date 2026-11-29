@@ -9,18 +9,7 @@
 
 struct inner_player_struct {
     struct object_entry *object;      /* 0x000 */
-    f32 posX;                         /* 0x004 */
-    f32 posY;                         /* 0x008 */
-    f32 posZ;                         /* 0x00C */
-    f32 unk010;                       /* 0x010 */
-    f32 unk014;                       /* 0x014 */
-    f32 unk018;                       /* 0x018 */
-    f32 unk01C;                       /* 0x01C */
-    f32 unk020;                       /* 0x020 */
-    f32 unk024;                       /* 0x024 */
-    f32 unk028;                       /* 0x028 */
-    f32 unk02C;                       /* 0x02C */
-    f32 unk030;                       /* 0x030 */
+    Mat4x3 mtx;                       /* 0x004 */
     u16 unk034[0x40];                 /* 0x034 */
     u16 unk0B4;                       /* 0x0B4 */
     u16 unk0B6;                       /* 0x0B6 */

@@ -41,8 +41,8 @@ struct partial_image_header {
             u8 type;
         } as_u8;
         u16 as_u16;
-    } flags_type;
-    // u16 flags_type;                 /* 0x0 */ 
+    } flags_type;                   /* 0x0 */ 
+    // u16 flags_type;              /* 0x0 */ 
     u8  always_0;                   /* 0x2 */
     u8  bit_depth;                  /* 0x3 */
     u16 image_pixel_width;          /* 0x4 */

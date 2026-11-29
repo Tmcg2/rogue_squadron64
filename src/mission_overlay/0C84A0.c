@@ -1,10 +1,15 @@
 #include "common.h"
 
+#include "main/67690.h"
+#include "main/6C310.h"
 #include "mission_overlay/0C84A0.h"
+#include "mission_overlay/0EDD50.h"
 
 INCLUDE_ASM("asm/nonmatchings/mission_overlay/0C84A0", calculateDatItemDistanceToPlayer);
 
-INCLUDE_ASM("asm/nonmatchings/mission_overlay/0C84A0", getScaledPlayerCraftSpeed);
+f32 getScaledPlayerCraftSpeed(void) {
+    return getCraftRecordByIdx(0)[0][1] * 4.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mission_overlay/0C84A0", spawnEffectOnNamedDatItem);
 
@@ -20,17 +25,29 @@ INCLUDE_ASM("asm/nonmatchings/mission_overlay/0C84A0", despawnEffectOnNamedDatIt
 
 INCLUDE_ASM("asm/nonmatchings/mission_overlay/0C84A0", setLevelObjectTrackingScalar);
 
-INCLUDE_ASM("asm/nonmatchings/mission_overlay/0C84A0", playObjectiveVoiceLine1);
+void playObjectiveVoiceLine1(u32 arg0) {
+    playSpeechClip(arg0, 0x73, 0, 0x43);
+}
 
-INCLUDE_ASM("asm/nonmatchings/mission_overlay/0C84A0", playObjectiveVoiceLine2);
+void playObjectiveVoiceLine2(u32 arg0, f32 arg1) {
+    playSpeechClip(arg0, 0x73, arg1, 0x43);
+}
 
-INCLUDE_ASM("asm/nonmatchings/mission_overlay/0C84A0", dispatchHudEffectUpdate);
+void dispatchHudEffectUpdate(void) {
+    initSpeechPlaybackState();
+}
 
-INCLUDE_ASM("asm/nonmatchings/mission_overlay/0C84A0", delegateToLevelStageTick);
+void delegateToLevelStageTick(char *arg0, s32 arg1) {
+    triggerStageMusicForNamedDatItem(arg0, arg1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/mission_overlay/0C84A0", triggerNamedAssetCue);
+void triggerNamedAssetCue(char *arg0, s32 arg1) {
+    triggerStageAmbientForNamedDatItem(arg0, arg1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/mission_overlay/0C84A0", triggerSoundCueByType);
+void triggerSoundCueByType(u32 arg0) {
+    initSoundCueRequest(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mission_overlay/0C84A0", fake_func_800C7DB4);
 

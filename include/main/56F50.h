@@ -18,6 +18,7 @@ struct hobObjectListItem {
 void initNpcBookkeepingTables(void);
 void load_hmt_and_hob(char*, Vec3f, u32, u32);
 u8   isHobObjectLoaded(char*);
+struct D_main_bss_801394E8_type *walkMeshdef0List(char*);
 void applyRgbaTintToMeshVertices(struct D_main_bss_801394E8_type*, struct rgba*);
 void releaseMeshAsset(struct D_main_bss_801394E8_type*);
 struct object_entry *getHobObjectByName(u8*);

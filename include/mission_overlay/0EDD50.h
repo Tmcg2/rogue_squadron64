@@ -15,9 +15,10 @@ s32  initLevelMusicBank(void);
 void stopAllMusicWithFade(f32);
 void startLevelBackgroundMusic(f32);
 void triggerStageMusicForNamedDatItem(char*, s32);
-void triggerStageAmbientForNamedDatItem(u8*, s32);
+void triggerStageAmbientForNamedDatItem(char*, s32);
 s32  stopMusicAndResetAudio(void);
 s32  preloadSceneSongsWrapper(void);
 s32  commitStagedSongAndPlay(void);
+void initSoundCueRequest(u32);
 
 #endif
